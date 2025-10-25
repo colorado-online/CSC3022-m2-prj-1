@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block main %}
+    <form method="POST">
+        {{ form.hidden_tag() }}
+    <label for="status">{{ form.status.label }}</label>
+    {{ form.status(size=30) }}
+    
+    {{ form.submit() }}
+
+    </form>
+
+    {% if results %}
+        
+<h2>Case Results</h2>
+    <table border="1">
+        <tr>
+            <th>Case ID</th>
+            <th>Client</th>
+            <th>Attorney</th>
+            <th>Case Type</th>
+            <th>Case Status</th>
+            <th>Description</th>
+        </tr>
+        {% for row in results %}
+        <tr>
+            <td>{{ row['case_id'] }}</td>
+            <td>{{ row['client'] }}</td>
+            <td>{{ row['attorney'] }}</td>
+            <td>{{ row['case_type'] }}</td>
+            <td>{{ row['case_status'] }}</td>
+            <td>{{ row['description'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% endif %}
+
+{% endblock %}
